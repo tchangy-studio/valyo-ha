@@ -1,0 +1,32 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Valyo – espace client",
+        "description": "Identifiants de ton espace client Valyo (valyo.monespace.eau.veolia.fr). Ils restent dans Home Assistant et ne servent qu'à lire ta consommation d'eau.",
+        "data": {
+          "username": "E-mail",
+          "password": "Mot de passe"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Valyo – reconnexion",
+        "description": "Valyo refuse le mot de passe enregistré. Saisis le mot de passe actuel de ton espace client.",
+        "data": {
+          "password": "Mot de passe"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "E-mail ou mot de passe refusé par Valyo.",
+      "challenge": "Valyo demande une vérification supplémentaire (code SMS) : connecte-toi une fois sur le site Valyo depuis ce réseau, puis réessaie.",
+      "cannot_connect": "Impossible de joindre Valyo / Veolia.",
+      "compte_incomplet": "Connexion réussie, mais aucun abonnement trouvé sur ce compte.",
+      "unknown": "Erreur inattendue (voir le journal)."
+    },
+    "abort": {
+      "already_configured": "Ce compteur est déjà configuré.",
+      "reauth_successful": "Reconnexion réussie."
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "domain": "valyo",
+  "name": "Valyo (eau)",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": [
+    "recorder"
+  ],
+  "documentation": "https://github.com/tchangy-studio/valyo-ha",
+  "integration_type": "device",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/tchangy-studio/valyo-ha/issues",
+  "loggers": [
+    "veolia_api"
+  ],
+  "requirements": [
+    "veolia-api-foxace==2.6.0"
+  ],
+  "version": "0.1.0"
+}

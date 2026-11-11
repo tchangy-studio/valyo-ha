@@ -1,0 +1,32 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Valyo – customer area",
+        "description": "Credentials of your Valyo customer area (valyo.monespace.eau.veolia.fr). They stay in Home Assistant and are only used to read your water consumption.",
+        "data": {
+          "username": "E-mail",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Valyo – sign in again",
+        "description": "Valyo refuses the stored password. Enter the current password of your customer area.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "E-mail or password refused by Valyo.",
+      "challenge": "Valyo asks for an extra verification (SMS code): sign in once on the Valyo website from this network, then try again.",
+      "cannot_connect": "Cannot reach Valyo / Veolia.",
+      "compte_incomplet": "Signed in, but no subscription was found on this account.",
+      "unknown": "Unexpected error (see the log)."
+    },
+    "abort": {
+      "already_configured": "This meter is already set up.",
+      "reauth_successful": "Signed in again."
+    }
+  }
+}

@@ -1,0 +1,2 @@
+pytest-homeassistant-custom-component
+veolia-api-foxace==2.6.0
