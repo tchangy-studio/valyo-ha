@@ -61,3 +61,5 @@ Si elle te rend service : [un café sur Ko-fi](https://ko-fi.com/tchangystudio),
 ## Licence
 
 MIT — voir [LICENSE](LICENSE).
+
+⭐ **Cette intégration vous est utile ?** Une étoile sur GitHub aide d'autres foyers à la trouver.
