@@ -76,7 +76,7 @@ class ValyoSensor(CoordinatorEntity[ValyoCoordinator], SensorEntity):
         uid = coordinator.entry.unique_id or coordinator.entry.entry_id
         self._attr_unique_id = f"{uid}_{desc.key}"
         self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, uid)}, name="Compteur d'eau Valyo", manufacturer="Valyo (Veolia)",
+            identifiers={(DOMAIN, uid)}, name=f"Compteur d'eau Valyo {uid}", manufacturer="Valyo (Veolia)",
             model="Télérelève", configuration_url="https://valyo.monespace.eau.veolia.fr/consommation",
         )
 

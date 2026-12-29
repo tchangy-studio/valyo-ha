@@ -12,7 +12,7 @@ habituelle ne connaît que `eau.veolia.fr` : celle-ci ajoute le portail Valyo, a
 
 ## Ce que ça crée
 
-Un appareil « Compteur d'eau Valyo » avec :
+Un appareil « Compteur d'eau Valyo <numéro du compteur> » avec :
 
 | Capteur | Unité | Détail |
 |---|---|---|
@@ -28,6 +28,12 @@ Et une statistique **`valyo:consommation_eau_<numéro du compteur>`** (une par c
 > retire l'ancienne (`valyo:consommation_eau`) et choisis la nouvelle.
 
 Valyo publie les relevés avec un jour ou deux de décalage : l'intégration relit l'espace client toutes les 6 heures.
+
+## Plusieurs compteurs
+
+Un compteur par compte Valyo : ajoute l'intégration une fois par compte, chaque compteur a son appareil et sa statistique.
+Si un même compte regroupe plusieurs compteurs, seul le premier est lu pour l'instant. C'est ton cas ?
+[Ouvre un ticket](https://github.com/tchangy-studio/valyo-ha/issues) (sans tes informations personnelles), on regardera ensemble.
 
 ## Installation
 

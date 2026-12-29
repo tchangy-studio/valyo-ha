@@ -94,6 +94,8 @@ async def test_deux_compteurs_deux_statistiques(hass: HomeAssistant):
     with patch("custom_components.valyo.coordinator.async_add_external_statistics") as stats:
         assert (await installer(hass, a))["type"] == "create_entry"
         assert (await installer(hass, b))["type"] == "create_entry"
+    noms = {s.name for s in hass.states.async_all("sensor")}
+    assert len(noms) == 8 and any("D07-AB 99" in n for n in noms)   # appareils reconnaissables
     par_id = {c[0][1]["statistic_id"]: c[0] for c in stats.call_args_list}
     assert set(par_id) == {"valyo:consommation_eau_12345678", "valyo:consommation_eau_d07_ab_99"}
     assert len({c[1]["name"] for c in par_id.values()}) == 2
