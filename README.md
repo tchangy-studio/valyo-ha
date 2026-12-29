@@ -2,7 +2,7 @@
 
 [![Version](https://img.shields.io/github/v/release/tchangy-studio/valyo-ha?label=version)](https://github.com/tchangy-studio/valyo-ha/releases)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
-[![HACS](https://img.shields.io/badge/HACS-personnalis%C3%A9-orange)](https://hacs.xyz)
+[![HACS](https://img.shields.io/badge/HACS-officiel-41BDF5)](https://hacs.xyz)
 
 Ta consommation d'eau **Valyo** dans Home Assistant : index du compteur, consommation de chaque jour, du mois,
 et l'historique dans le **tableau de bord Énergie → Eau**.
@@ -37,8 +37,10 @@ Si un même compte regroupe plusieurs compteurs, seul le premier est lu pour l'i
 
 ## Installation
 
-**Marketplace / HACS** : ajoute ce dépôt comme dépôt personnalisé (`https://github.com/tchangy-studio/valyo-ha`,
-catégorie « Intégration »), installe **Valyo (eau)**, puis redémarre Home Assistant.
+**Marketplace / HACS** : cherche **Valyo**, installe **Valyo (eau)**, puis redémarre Home Assistant.
+
+Si tu ne le trouves pas encore, ajoute ce dépôt comme dépôt personnalisé (`https://github.com/tchangy-studio/valyo-ha`,
+catégorie « Intégration »).
 
 **À la main** : copie `custom_components/valyo` dans le dossier `config/custom_components/` de Home Assistant, puis redémarre.
 
