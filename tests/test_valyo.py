@@ -81,9 +81,43 @@ async def test_installation_capteurs_et_statistiques(hass: HomeAssistant):
     assert index and float(index[0].state) == pytest.approx(100.301)   # 100 000 + 150 + 151 litres
     # statistiques pour le tableau de bord Énergie : une valeur par jour, somme à partir d'une base fixe
     meta, lignes = stats.call_args[0][1], stats.call_args[0][2]
-    assert meta["statistic_id"] == "valyo:consommation_eau"
+    assert meta["statistic_id"] == "valyo:consommation_eau_12345678"
+    assert "12345678" in meta["name"]
     assert [l["state"] for l in lignes] == [150, 151, 152] and lignes[-1]["sum"] == 150 + 151 + 152
-    assert entry.data["base_index_debut_litres"] == 100_000
+    assert entry.data["base_index_compteur_litres"] == 100_000
+
+
+async def test_deux_compteurs_deux_statistiques(hass: HomeAssistant):
+    """Chaque compteur écrit dans sa propre statistique, avec sa propre base."""
+    a, b = faux_client(compteur="12345678"), faux_client(compteur="D07-AB 99")
+    b.account_data.daily_consumption = journalier(index=900_000)
+    with patch("custom_components.valyo.coordinator.async_add_external_statistics") as stats:
+        assert (await installer(hass, a))["type"] == "create_entry"
+        assert (await installer(hass, b))["type"] == "create_entry"
+    par_id = {c[0][1]["statistic_id"]: c[0] for c in stats.call_args_list}
+    assert set(par_id) == {"valyo:consommation_eau_12345678", "valyo:consommation_eau_d07_ab_99"}
+    assert len({c[1]["name"] for c in par_id.values()}) == 2
+    assert all(c[2][0]["sum"] == 150 and c[2][-1]["sum"] == 453 for c in par_id.values())
+
+
+async def test_mise_a_jour_depuis_0_1(hass: HomeAssistant):
+    """L'ancienne base n'est pas reprise : la nouvelle statistique démarre sans pic, dans le vrai enregistreur."""
+    from homeassistant.components.recorder import get_instance
+    from homeassistant.components.recorder.statistics import statistics_during_period
+    from homeassistant.util import dt as dt_util
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant_custom_component.components.recorder.common import async_wait_recording_done
+    entry = MockConfigEntry(domain="valyo", unique_id="12345678", data={**IDENTIFIANTS, "base_index_debut_litres": 60_000})
+    entry.add_to_hass(hass)
+    with patch("custom_components.valyo.coordinator.nouveau_client", return_value=faux_client()):
+        assert await hass.config_entries.async_setup(entry.entry_id)
+        await hass.async_block_till_done()
+    await async_wait_recording_done(hass)
+    assert entry.data == {**IDENTIFIANTS, "base_index_compteur_litres": 100_000}
+    sid = "valyo:consommation_eau_12345678"
+    r = await get_instance(hass).async_add_executor_job(
+        statistics_during_period, hass, dt_util.utcnow() - timedelta(days=10), None, {sid}, "day", None, {"change"})
+    assert [round(x["change"]) for x in r[sid]] == [150, 151, 152]
 
 
 def test_traductions_sans_balise():

@@ -23,11 +23,14 @@ from veolia_api.exceptions import (
 )
 
 from .api import DonneesValyo, nouveau_client, recuperer
-from .const import DOMAIN, LOGGER, SCAN_INTERVAL, STAT_ID
+from .const import DOMAIN, LOGGER, SCAN_INTERVAL, stat_id
 
 # L'index Valyo d'un jour J est celui du DÉBUT de journée (index J+1 = index J + conso J) :
 # fin de journée = index + conso. La base = index au début du premier jour importé (fixée une fois).
-BASE = "base_index_debut_litres"
+BASE = "base_index_compteur_litres"
+# Bases des versions précédentes, liées à l'ancienne statistique commune : les garder donnerait un faux pic
+# au premier jour de la nouvelle statistique.
+ANCIENNES_BASES = ("base_index_litres", "base_index_debut_litres")
 
 
 class ValyoCoordinator(DataUpdateCoordinator[DonneesValyo]):
@@ -57,8 +60,9 @@ class ValyoCoordinator(DataUpdateCoordinator[DonneesValyo]):
         base = self.entry.data.get(BASE)
         if base is None:
             base = releves[0].index_litres
-            data = {k: v for k, v in self.entry.data.items() if k != "base_index_litres"}  # ancienne base (version maison 1.0.0)
+            data = {k: v for k, v in self.entry.data.items() if k not in ANCIENNES_BASES}
             self.hass.config_entries.async_update_entry(self.entry, data={**data, BASE: base})
+        compteur = self.entry.unique_id or self.entry.entry_id
         stats = []
         for r in releves:
             debut = datetime.combine(r.jour, time.min, tzinfo=dt_util.get_default_time_zone())
@@ -66,9 +70,9 @@ class ValyoCoordinator(DataUpdateCoordinator[DonneesValyo]):
         meta = StatisticMetaData(
             mean_type=StatisticMeanType.NONE,
             has_sum=True,
-            name="Valyo – consommation d'eau",
+            name=f"Valyo – consommation d'eau – compteur {compteur}",
             source=DOMAIN,
-            statistic_id=STAT_ID,
+            statistic_id=stat_id(compteur),
             unit_class=VolumeConverter.UNIT_CLASS,
             unit_of_measurement=UnitOfVolume.LITERS,
         )

@@ -3,6 +3,8 @@
 from datetime import timedelta
 import logging
 
+from homeassistant.util import slugify
+
 DOMAIN = "valyo"
 LOGGER = logging.getLogger(__package__)
 
@@ -13,4 +15,8 @@ COGNITO_CLIENT_ID = "r8eglfhksjhp6v1b0qehbb375"
 
 SCAN_INTERVAL = timedelta(hours=6)
 HISTORIQUE_JOURS = 45          # relevés journaliers relus à chaque mise à jour
-STAT_ID = f"{DOMAIN}:consommation_eau"   # statistique externe (tableau de bord Énergie → Eau)
+
+
+def stat_id(compteur: str) -> str:
+    """Statistique externe (tableau de bord Énergie → Eau) : une par compteur."""
+    return f"{DOMAIN}:consommation_eau_{slugify(compteur)}"

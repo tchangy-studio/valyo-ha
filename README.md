@@ -21,8 +21,11 @@ Un appareil « Compteur d'eau Valyo » avec :
 | Consommation du mois | m³ | somme des jours du mois en cours |
 | Dernier relevé | date | jour du dernier relevé |
 
-Et une statistique **`valyo:consommation_eau`**, une valeur par jour, à choisir dans
+Et une statistique **`valyo:consommation_eau_<numéro du compteur>`** (une par compteur), une valeur par jour, à choisir dans
 **Paramètres → Tableaux de bord → Énergie → Consommation d'eau**. Les 45 derniers jours sont importés dès l'installation.
+
+> **Mise à jour depuis la 0.1.x** : la statistique a changé de nom. Dans **Paramètres → Tableaux de bord → Énergie**,
+> retire l'ancienne (`valyo:consommation_eau`) et choisis la nouvelle.
 
 Valyo publie les relevés avec un jour ou deux de décalage : l'intégration relit l'espace client toutes les 6 heures.
 
